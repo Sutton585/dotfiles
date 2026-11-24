@@ -1,5 +1,5 @@
-# gitm: Minimal, fast Git wrapper (shallow clones, sparse-checkout, & passthrough)
-gitm() {
+# .git: Minimal, fast Git wrapper (shallow clones, sparse-checkout, & passthrough)
+.git() {
   local cmd="${1:-}"
   if [ -z "$cmd" ]; then
     command git
@@ -9,7 +9,7 @@ gitm() {
 
   case "$cmd" in
     clone)
-      _gitm_clone "$@"
+      _git_clone "$@"
       ;;
     pull)
       # Shallow fast-forward pull
@@ -17,7 +17,7 @@ gitm() {
       ;;
     add)
       # Add folder/pattern to existing sparse checkout
-      [ $# -eq 0 ] && { echo "usage: gitm add <path>..."; return 1; }
+      [ $# -eq 0 ] && { echo "usage: .git add <path>..."; return 1; }
       git sparse-checkout add "$@"
       ;;
     list)
@@ -31,7 +31,7 @@ gitm() {
   esac
 }
 
-_gitm_clone() {
+_git_clone() {
   local branch=""
   local no_git=false
   local url=""
@@ -75,7 +75,7 @@ _gitm_clone() {
 
   if [ -z "$url" ]; then
     cat << 'EOF'
-usage: gitm clone [options] <url> [target_dir] [-- <path>...]
+usage: .git clone [options] <url> [target_dir] [-- <path>...]
 
 Options:
   -b, --branch <branch>   Clone specific branch
@@ -83,11 +83,11 @@ Options:
   -- <path>...            Only checkout specified paths (sparse clone)
 
 Examples:
-  gitm clone https://github.com/org/repo                      # Minimal full clone (shallow, 1 branch, no tags)
-  gitm clone https://github.com/org/repo my-app               # Minimal full clone into custom dir
-  gitm clone https://github.com/org/repo -- docs              # Only download docs/
-  gitm clone https://github.com/org/repo my-docs -- docs      # Only download docs/ into my-docs/
-  gitm clone --no-git https://github.com/org/repo -- docs     # Download docs/ without .git (replaces snag.sh)
+  .git clone https://github.com/org/repo                      # Minimal full clone (shallow, 1 branch, no tags)
+  .git clone https://github.com/org/repo my-app               # Minimal full clone into custom dir
+  .git clone https://github.com/org/repo -- docs              # Only download docs/
+  .git clone https://github.com/org/repo my-docs -- docs      # Only download docs/ into my-docs/
+  .git clone --no-git https://github.com/org/repo -- docs     # Download docs/ without .git (replaces snag.sh)
 EOF
     return 1
   fi
@@ -113,4 +113,4 @@ EOF
 }
 
 # Backward compatibility alias
-alias git-sparse='gitm'
+alias git-sparse='.git'

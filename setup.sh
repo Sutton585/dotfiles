@@ -47,28 +47,60 @@ else
   log 1 "└─ fzf: already present (cached)"
 fi
 
-if ! command -v bat >/dev/null 2>&1 && ! command -v batcat >/dev/null 2>&1; then
-  BAT_VER="0.24.0"
-  OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
-  ARCH="$(uname -m)"
-  case "$OS-$ARCH" in
-    darwin-arm64)              TARGET="aarch64-apple-darwin" ;;
-    darwin-x86_64)             TARGET="x86_64-apple-darwin" ;;
-    linux-x86_64)              TARGET="x86_64-unknown-linux-musl" ;;
-    linux-aarch64|linux-arm64) TARGET="aarch64-unknown-linux-musl" ;;
-    *)                         TARGET="" ;;
-  esac
-  if [ -n "$TARGET" ]; then
-    TMP="$(mktemp -d)"
-    curl -sSL "https://github.com/sharkdp/bat/releases/download/v${BAT_VER}/bat-v${BAT_VER}-${TARGET}.tar.gz" | tar -xz -C "$TMP" 2>/dev/null || true
-    find "$TMP" -name bat -type f -exec cp {} "$HOME/.local/bin/bat" \; 2>/dev/null || true
-    chmod +x "$HOME/.local/bin/bat" 2>/dev/null || true
-    rm -rf "$TMP"
-  fi
-  if command -v bat >/dev/null 2>&1; then
-    log 1 "└─ bat: installed to ~/.local/bin"
+# if ! command -v bat >/dev/null 2>&1 && ! command -v batcat >/dev/null 2>&1; then
+#   BAT_VER="0.24.0"
+#   OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+#   ARCH="$(uname -m)"
+#   case "$OS-$ARCH" in
+#     darwin-arm64)              TARGET="aarch64-apple-darwin" ;;
+#     darwin-x86_64)             TARGET="x86_64-apple-darwin" ;;
+#     linux-x86_64)              TARGET="x86_64-unknown-linux-musl" ;;
+#     linux-aarch64|linux-arm64) TARGET="aarch64-unknown-linux-musl" ;;
+#     *)                         TARGET="" ;;
+#   esac
+#   if [ -n "$TARGET" ]; then
+#     TMP="$(mktemp -d)"
+#     curl -sSL "https://github.com/sharkdp/bat/releases/download/v${BAT_VER}/bat-v${BAT_VER}-${TARGET}.tar.gz" | tar -xz -C "$TMP" 2>/dev/null || true
+#     find "$TMP" -name bat -type f -exec cp {} "$HOME/.local/bin/bat" \; 2>/dev/null || true
+#     chmod +x "$HOME/.local/bin/bat" 2>/dev/null || true
+#     rm -rf "$TMP"
+#   fi
+#   if command -v bat >/dev/null 2>&1; then
+#     log 1 "└─ bat: installed to ~/.local/bin"
+#   else
+#     log 1 "└─ bat: missing (install manually or put in ~/.local/bin)"
+#   fi
+# else
+#   log 1 "└─ bat: already present (cached)"
+# fi
+
+if ! command -v bat >/dev/null 2>&1; then
+  if command -v batcat >/dev/null 2>&1; then
+    ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+    log 1 "└─ bat: linked ~/.local/bin/bat -> $(command -v batcat)"
   else
-    log 1 "└─ bat: missing (install manually or put in ~/.local/bin)"
+    BAT_VER="0.24.0"
+    OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+    ARCH="$(uname -m)"
+    case "$OS-$ARCH" in
+      darwin-arm64)              TARGET="aarch64-apple-darwin" ;;
+      darwin-x86_64)             TARGET="x86_64-apple-darwin" ;;
+      linux-x86_64)              TARGET="x86_64-unknown-linux-musl" ;;
+      linux-aarch64|linux-arm64) TARGET="aarch64-unknown-linux-musl" ;;
+      *)                         TARGET="" ;;
+    esac
+    if [ -n "$TARGET" ]; then
+      TMP="$(mktemp -d)"
+      if curl -fsSL "https://github.com/sharkdp/bat/releases/download/v${BAT_VER}/bat-v${BAT_VER}-${TARGET}.tar.gz" | tar -xz -C "$TMP"; then
+        find "$TMP" -name bat -type f -exec install -m 755 {} "$HOME/.local/bin/bat" \;
+      fi
+      rm -rf "$TMP"
+    fi
+    if command -v bat >/dev/null 2>&1; then
+      log 1 "└─ bat: installed to ~/.local/bin"
+    else
+      log 1 "└─ bat: missing (install manually or put in ~/.local/bin)"
+    fi
   fi
 else
   log 1 "└─ bat: already present (cached)"

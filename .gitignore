@@ -1,3 +1,5 @@
 *.bak
 .DS_Store
 .venv/
+etc/call-and-response/logs/**
+etc/call-and-reponse/logs

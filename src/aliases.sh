@@ -17,11 +17,19 @@ f(){
   fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"
 }
 
-# Usage: sizes [path] [depth]
-# Examples: sizes john   |   sizes /mnt/aang 2
+# Show top 30 largest items, sorted biggest-first.
+# Usage:
+#   sizes                  -> subdirectories (depth 1) of current dir
+#   sizes *                -> all files AND subdirectories in current dir
+#   sizes *.mp4            -> sizes of matching files
+#   sizes dir1 dir2        -> compare total size of multiple paths
+#   sizes /mnt/aang 2      -> subdirectories up to depth 2 in /mnt/aang
 sizes() {
-  local target="${1:-.}"
-  local depth="${2:-1}"
-  sudo du -h -d "$depth" "$target" | sort -rh | head -30
+  if [ $# -eq 0 ]; then
+    du -h -d 1 . 2>/dev/null | sort -rh | head -30
+  elif [[ $# -eq 2 && "$2" =~ ^[0-9]+$ ]]; then
+    du -h -d "$2" "$1" 2>/dev/null | sort -rh | head -30
+  else
+    du -sh "$@" 2>/dev/null | sort -rh | head -30
+  fi
 }
-

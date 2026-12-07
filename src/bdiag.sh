@@ -22,7 +22,10 @@ bdiag() {
     echo -e "\n=== SENSORS ==="
     sensors 2>&1
   } > "$out" 2>&1
-
+  lsusb -t
+  echo -e "\n=== POWER / HDD  ===" 
+  journalctl -k -b -1 | grep -iE "usb|reset|over-current|i/o error|ext4|ntfs" | tail -30
+ 
   echo "=== QUICK SCREEN SUMMARY (Full log in $out) ==="
   ip -br a
   echo "--- BOOT -1 LAST 15 ---"

@@ -1,13 +1,22 @@
 alias ..='cd ..'
 alias ...='cd ../..'
 
-.cp() {
-  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$HOME/.local/state/rsync.log" "$@"
-}
-.mv() {
-  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$HOME/.local/state/rsync.log" --remove-source-files "$@"
+_rsync_log() {
+  local log="$HOME/.local/state/rsync.log"
+  mkdir -p "${log%/*}"
+  if [ -f "$log" ] && [ "$(wc -c < "$log")" -gt 5242880 ]; then
+    mv -f "$log" "$log.old"
+  fi
+  printf '%s\n' "$log"
 }
 
+.cp() {
+  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$(_rsync_log)" "$@"
+}
+
+.mv() {
+  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$(_rsync_log)" --remove-source-files "$@"
+}
 
 if command -v bat >/dev/null 2>&1; then
   alias cat='bat'

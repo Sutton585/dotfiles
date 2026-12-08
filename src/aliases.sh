@@ -1,11 +1,13 @@
 alias ..='cd ..'
 alias ...='cd ../..'
+
 .cp() {
-  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 "$@"
-} 
-.mv() {
-  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --remove-source-files "$@"
+  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$HOME/.local/state/rsync.log" "$@"
 }
+.mv() {
+  rsync --archive -hh --partial --info=stats1,progress2 --modify-window=1 --log-file="$HOME/.local/state/rsync.log" --remove-source-files "$@"
+}
+
 
 if command -v bat >/dev/null 2>&1; then
   alias cat='bat'

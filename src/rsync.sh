@@ -1,5 +1,5 @@
 # compare two folders' contents/sizes (rsync dry-run)
-compare() {
+.compare() {
   rsync -an -hh --info=stats1 --modify-window=1 "$@"
 }
 

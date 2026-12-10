@@ -42,8 +42,8 @@ format = "[$branch]($style)"
 style = "subtext1"#overlay2"
 
 [git_status]
-format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](red)($ahead_behind$stashed)]($style)"
-style = "lavender"
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](red) ($ahead_behind$stashed)]($style)"
+style = "sapphire"
 conflicted = ""
 untracked = ""
 modified = " "
@@ -60,14 +60,15 @@ stashed = "≡"
 min_time = 2000
 show_milliseconds = false
 format = "[$duration]($style)"
-style = "surface2"
+#style = "surface2"
+style = "overlay0"
 
 [time]
 disabled = false
 time_format = "%R:%P"
 format = "[$time]($style)"
-style = "overlay1"
-
+#style = "overlay1"
+style = "blue"
 [python]
 format = "[$virtualenv]($style) "
 style = "lavender"

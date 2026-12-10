@@ -13,23 +13,23 @@ $line_break\
 $python\
 $character"""
 
-right_format = """$cmd_duration"""
+right_format = """$cmd_duration $time"""
 
 add_newline = true
 
 [username]
 show_always = false
-format = "[$user]($style)@"
+format = "[$user]($style)@(subtext0)"
 style_user = "lavender"
 
 [hostname]
 ssh_only = false
-format = "[$hostname]($style) "
+format = "[$hostname]($style)"
 style = "mauve"
 ssh_symbol = ""
 
 [directory]
-format = "in [$path]($style) "
+format = " [in](subtext0) [$path]($style) "
 style = "bold peach"
 
 [character]
@@ -39,11 +39,11 @@ vimcmd_symbol = "[❮](sapphire)"
 
 [git_branch]
 format = "[$branch]($style)"
-style = "bold lavender"
+style = "subtext1"#overlay2"
 
 [git_status]
-format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](red) ($ahead_behind$stashed)]($style)"
-style = "yellow"
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](red)($ahead_behind$stashed)]($style)"
+style = "lavender"
 conflicted = ""
 untracked = ""
 modified = " "
@@ -54,19 +54,19 @@ stashed = "≡"
 
 #[git_state]
 #format = '\([$state( $progress_current/$progress_total)]($style)\) '
-#style = "sky"
+#style = "maroon"
 
 [cmd_duration]
-min_time = 0
-show_milliseconds = true
-format = "[$duration]($style) "
-style = "subtext0"
+min_time = 2000
+show_milliseconds = false
+format = "[$duration]($style)"
+style = "surface2"
 
 [time]
 disabled = false
-time_format = "%R:%S"
+time_format = "%R:%P"
 format = "[$time]($style)"
-style = "bold subtext0"
+style = "overlay1"
 
 [python]
 format = "[$virtualenv]($style) "

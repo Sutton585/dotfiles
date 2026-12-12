@@ -4,8 +4,8 @@
 TARGET_HOST="192.168.0.200"
 TARGET_USER="sutton585"
 
-BASE_DIR="$HOME/.dotfiles/call-and-response"
-REMOTE_SCRIPT="~/.dotfiles/call-and-response/response.sh"
+BASE_DIR="$HOME/.dotfiles/etc/call-and-response"
+REMOTE_SCRIPT="~/.dotfiles/etc/call-and-response/response.sh"
 
 LOG_DIR="$HOME/logs"   # or "$BASE_DIR" (with .gitignore)
 RECENT_LOG="$LOG_DIR/recent.log"
@@ -32,10 +32,10 @@ else
     REASONS+=("SSH_FAIL")
   else
     for m in "${REQUIRED_MOUNTS[@]}"; do
-      grep -q "$m" <<< "$OUTPUT" || REASONS+=("MISSING_MOUNT:$m")
+      grep -qE -- "->${m}( |$)" <<< "$OUTPUT" || REASONS+=("MISSING_MOUNT:$m")
     done
     for c in "${REQUIRED_CONTAINERS[@]}"; do
-      grep -qE "containers=.*(^|,)$c(,|$)" <<< "$OUTPUT" || REASONS+=("CONTAINER_DOWN:$c")
+      grep -qE "^containers=([^,]+,)*${c}(,|$)" <<< "$OUTPUT" || REASONS+=("CONTAINER_DOWN:$c")
     done
     UP_SECS=$(awk -F'[=s ]' '/^up=/{print $2; exit}' <<< "$OUTPUT")
     if [[ -n "$UP_SECS" && "$UP_SECS" -lt 180 && ! -f "$STATE_FILE" ]]; then
